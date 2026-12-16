@@ -1,0 +1,67 @@
+[project]
+name = "agents-study-poc"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "django>=6.1.4",
+    "psycopg[binary]>=3.3.10",
+]
+
+[dependency-groups]
+dev = [
+    "ast-grep-cli>=0.51.4",
+    "django-debug-toolbar>=9.0.0",
+    "django-stubs>=6.1.3",
+    "hypothesis>=6.177.0",
+    "import-linter>=2.17",
+    "ipython>=9.19.1",
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "pytest-django>=4.14.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "D",      # docstrings: not required for now
+    "CPY",    # copyright headers
+    "COM812", # conflicts with the formatter
+    "TC",     # TYPE_CHECKING import blocks: noise with no runtime benefit here
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101"] # pytest uses assert
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"openai".msg = "No LLM SDKs: call the OpenAI HTTP API directly with httpx (see CLAUDE.md)."
+"anthropic".msg = "No LLM SDKs: call the Anthropic HTTP API directly with httpx (see CLAUDE.md)."
+"langchain".msg = "No agent frameworks: write the agent loop by hand (see CLAUDE.md)."
+"pydantic_ai".msg = "No agent frameworks: write the agent loop by hand (see CLAUDE.md)."
+"requests".msg = "Use httpx for HTTP calls."
+
+[tool.mypy]
+strict = true
+plugins = ["mypy_django_plugin.main"]
+exclude = ["/migrations/"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+addopts = "--strict-markers"
+
+[tool.importlinter]
+root_packages = ["config", "web"]
+
+[[tool.importlinter.contracts]]
+name = "App code reads settings through django.conf, never config.settings"
+type = "forbidden"
+source_modules = ["web"]
+forbidden_modules = ["config.settings"]
