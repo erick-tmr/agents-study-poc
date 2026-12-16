@@ -1,0 +1,16 @@
+id: env-only-in-settings
+language: python
+severity: error
+message: Read environment variables only in config/settings.py, then use django.conf.settings.
+note: Scattered environment reads hide configuration. Add a setting instead.
+rule:
+  any:
+    - pattern: os.environ
+    - pattern: os.getenv($$$)
+ignores:
+  - config/settings.py
+  # Entry points that tell Django where settings live.
+  - manage.py
+  - config/asgi.py
+  - config/wsgi.py
+  - .venv/**
