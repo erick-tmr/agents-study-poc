@@ -4,6 +4,7 @@ version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
     "django>=6.1.4",
+    "httpx>=0.29.0",
     "psycopg[binary]>=3.3.10",
 ]
 
@@ -59,10 +60,15 @@ DJANGO_SETTINGS_MODULE = "config.settings"
 addopts = "--strict-markers"
 
 [tool.importlinter]
-root_packages = ["config", "web"]
+root_packages = ["config", "web", "benchmarks", "llm"]
 
 [[tool.importlinter.contracts]]
 name = "App code reads settings through django.conf, never config.settings"
 type = "forbidden"
-source_modules = ["web"]
+source_modules = ["web", "benchmarks", "llm"]
 forbidden_modules = ["config.settings"]
+
+[[tool.importlinter.contracts]]
+name = "Layers: web shows benchmarks, benchmarks call models through llm"
+type = "layers"
+layers = ["web", "benchmarks", "llm"]

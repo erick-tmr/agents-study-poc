@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Run #{{ summary.run.pk }}{% endblock %}
+{% block content %}
+<h1>Run #{{ summary.run.pk }} · {{ summary.run.model_ref }}</h1>
+<p>
+  Accuracy {{ summary.correct }}/{{ summary.total }} · judged solvable {{ summary.judged_solvable }}
+  · unsolvable {{ summary.unsolvable }} · refused {{ summary.refused }} · failed {{ summary.failed }}
+  {% include "web/_toggle_all.html" %}
+</p>
+<details>
+  <summary>System prompt</summary>
+  <pre class="prompt">{{ summary.run.system_prompt }}</pre>
+</details>
+{% for attempt in attempts %}
+<details class="row" data-toggle-scope>
+  <summary>
+    <span class="badge {% if attempt.is_correct %}good{% elif attempt.outcome == 'answered' %}bad{% else %}neutral{% endif %}">
+      {% if attempt.is_correct %}correct{% elif attempt.outcome == 'answered' %}wrong{% else %}{{ attempt.outcome }}{% endif %}
+    </span>
+    {{ attempt.task.question|truncatechars:110 }}
+    {% if attempt.task.file_name %}<span class="badge neutral">needs file</span>{% endif %}
+  </summary>
+  <dl>
+    <dt>Question</dt><dd><pre class="prompt">{{ attempt.task.question }}</pre></dd>
+    <dt>Expected</dt><dd><code>{{ attempt.task.final_answer }}</code></dd>
+    {% if attempt.outcome == 'answered' %}<dt>Predicted</dt><dd><code>{{ attempt.prediction }}</code></dd>{% endif %}
+    {% if attempt.reason %}<dt>Reason</dt><dd>{{ attempt.reason }}</dd>{% endif %}
+    {% if attempt.task.file_name %}<dt>Attachment</dt><dd>{{ attempt.task.file_name }} (the model never sees it)</dd>{% endif %}
+  </dl>
+  {% include "web/_llm_call.html" with call=attempt.llm_call %}
+</details>
+{% endfor %}
+{% endblock %}

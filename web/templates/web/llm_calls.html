@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}LLM calls{% endblock %}
+{% block content %}
+<h1>LLM calls</h1>
+<p class="muted">The {{ calls|length }} most recent calls, newest first. Each one is the exact body sent and received.
+  {% include "web/_toggle_all.html" %}</p>
+{% for call in calls %}
+<details class="row">
+  <summary>
+    #{{ call.pk }} {{ call.provider }}:{{ call.model }}
+    <span class="badge {% if call.error %}bad{% else %}good{% endif %}">{% if call.error %}{{ call.error|truncatechars:60 }}{% else %}HTTP {{ call.status_code }}{% endif %}</span>
+    <span class="muted">{{ call.duration_ms }} ms · {{ call.created_at|date:"Y-m-d H:i:s" }}</span>
+  </summary>
+  {% include "web/_llm_call.html" %}
+</details>
+{% empty %}
+<p>No calls recorded yet. Run <code>make gaia-run</code>.</p>
+{% endfor %}
+{% endblock %}

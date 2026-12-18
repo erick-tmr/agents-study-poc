@@ -1,0 +1,20 @@
+{% load debug_json %}
+<div class="llm-call" data-toggle-scope>
+  <p class="call-meta">
+    Call #{{ call.pk }} · {{ call.provider }}:{{ call.model }} · attempt {{ call.attempt }}
+    · {% if call.status_code %}HTTP {{ call.status_code }}{% else %}no response{% endif %}
+    · {{ call.duration_ms }} ms
+    {% if call.input_tokens is not None %}· {{ call.input_tokens }} in / {{ call.output_tokens }} out tokens{% endif %}
+    · {{ call.created_at|date:"Y-m-d H:i:s" }}
+    {% include "web/_toggle_all.html" %}
+  </p>
+  {% if call.error %}<p class="error">{{ call.error }}</p>{% endif %}
+  <details open>
+    <summary>Request sent</summary>
+    {{ call.request_body|json_tree }}
+  </details>
+  <details open>
+    <summary>Response received</summary>
+    {% if call.response_body %}{{ call.response_body|json_tree }}{% else %}<p class="muted">No response body.</p>{% endif %}
+  </details>
+</div>

@@ -4,9 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Agents study{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'web/debug.css' %}">
   <script src="{% static 'vendor/htmx-2.0.11.min.js' %}" defer></script>
+  <script src="{% static 'web/debug.js' %}" defer></script>
 </head>
 <body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  <nav>
+    <a href="{% url 'web:home' %}">Home</a>
+    <a href="{% url 'web:benchmark_runs' %}">Benchmarks</a>
+    <a href="{% url 'web:llm_calls' %}">LLM calls</a>
+  </nav>
   <main>{% block content %}{% endblock %}</main>
 </body>
 </html>

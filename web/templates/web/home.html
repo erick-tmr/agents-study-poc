@@ -1,5 +1,8 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>Agents study</h1>
-<p>Nothing here yet.</p>
+<ul>
+  <li><a href="{% url 'web:benchmark_runs' %}">GAIA benchmark runs</a>: chapter 2's baseline, with no tools.</li>
+  <li><a href="{% url 'web:llm_calls' %}">LLM calls</a>: every request and response, as sent and received.</li>
+</ul>
 {% endblock %}
