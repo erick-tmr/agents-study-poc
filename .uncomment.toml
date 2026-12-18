@@ -1,15 +1,11 @@
-# Comments are banned by default. Each allowance below must say why it exists.
-# This file is excluded from the check so its own reasons can live here.
-
 [global]
 remove_todos = true
 remove_fixme = true
 remove_docs = true
 use_default_ignores = false
 preserve_patterns = []
-exclude = [".uncomment.toml", "static/vendor/**", "uv.lock"]
+exclude = ["static/vendor/**", "uv.lock"]
 
-# Why each ruff rule is loosened. A loosened rule needs a reason next to it.
 [patterns."pyproject.toml"]
 preserve_patterns = [
     "# docstrings: banned by uncomment, so ruff must not require them",
