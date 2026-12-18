@@ -1,7 +1,7 @@
 ENV_FILE ?= $(if $(wildcard .env),.env,.env.example)
 UV := uv run --env-file $(ENV_FILE)
 
-.PHONY: setup hooks db server migrate shell fmt check lint templates comments types imports rules migrations-check test secrets
+.PHONY: setup hooks db server migrations migrate shell fmt check lint templates comments types imports rules migrations-check migrations-lint test secrets
 
 setup: hooks
 	uv sync
@@ -17,6 +17,10 @@ db:
 server:
 	$(UV) python manage.py runserver
 
+migrations:
+	$(UV) python manage.py makemigrations --no-header
+	$(UV) python manage.py lintmigrations
+
 migrate:
 	$(UV) python manage.py migrate
 
@@ -28,7 +32,7 @@ fmt:
 	uv run ruff check --fix .
 	uv run djlint . --reformat --quiet || uv run djlint . --check
 
-check: lint templates comments types imports rules migrations-check test secrets
+check: lint templates comments types imports rules migrations-check migrations-lint test secrets
 
 lint:
 	uv run ruff format --check .
@@ -52,6 +56,9 @@ rules:
 
 migrations-check:
 	$(UV) python manage.py makemigrations --check --dry-run
+
+migrations-lint:
+	$(UV) python manage.py lintmigrations
 
 test:
 	$(UV) pytest
