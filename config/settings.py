@@ -1,5 +1,3 @@
-"""Django settings. Everything that differs between machines comes from the environment."""
-
 import os
 from pathlib import Path
 

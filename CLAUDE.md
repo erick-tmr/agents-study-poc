@@ -60,7 +60,8 @@ We follow Lauren Tan's organic architecture. Agents copy whatever patterns they 
 - When the user corrects an agent's mistake, propose a deterministic check that catches it: a lint rule, an import-linter contract, a type, a constraint or a test. Better still, change the design so the mistake can't be made. Add a line here only when no check can express it.
 - Design invalid states away. Use types and Postgres constraints so bad data can't be stored, rather than validating it after the fact.
 - Keep boundaries between modules explicit and checked. Don't reach across them.
-- Don't add an escape hatch to make a check pass: no `# type: ignore`, `# noqa` or loosened rule without asking. Fix the root cause.
+- No comments or docstrings. Code should explain itself through names and structure. `make comments` enforces this with uncomment. The user authorizes exceptions in `.uncomment.toml`. Don't add entries there yourself; ask.
+- Don't add an escape hatch to make a check pass: no `# type: ignore`, `# noqa`, `~keep` or loosened rule without asking. Fix the root cause.
 - Don't copy a pattern you find in the code if it looks wrong. Point it out instead, because whatever is copied spreads.
 
 ## Working style
@@ -73,10 +74,10 @@ We follow Lauren Tan's organic architecture. Agents copy whatever patterns they 
 
 Tool versions come from `mise.toml` (uv, gitleaks). Python packages come from uv.
 
-- `make setup`: install dependencies, start Postgres in Docker (port 5434), run migrations.
+- `make setup`: turn on the git hooks, install dependencies, start Postgres in Docker (port 5434), run migrations.
 - `make server`: dev server on http://localhost:8000.
-- `make check`: every check (ruff, mypy, import-linter, ast-grep, migrations, pytest, gitleaks). Run it before saying a change is done; CI runs the same command.
+- `make check`: every check (ruff, uncomment, mypy, import-linter, ast-grep, migrations, pytest, gitleaks). Run it before saying a change is done; CI runs the same command.
 - `make fmt`: format and auto-fix lint errors.
 - Single test: `uv run --env-file .env.example pytest web/tests/test_home.py`.
 
-Custom ast-grep rules live in `lint/ast-grep/`; import-linter contracts live in `pyproject.toml`.
+Custom ast-grep rules live in `lint/ast-grep/`; import-linter contracts live in `pyproject.toml`. The pre-commit hook in `.githooks/` runs the comment check and ruff on staged files. Never skip it with `--no-verify`.
