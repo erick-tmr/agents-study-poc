@@ -3,17 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Agents study{% endblock %}</title>
+  <title>{% block title %}Agents study{% endblock %} · agents-study</title>
   <link rel="stylesheet" href="{% static 'web/debug.css' %}">
   <script src="{% static 'vendor/htmx-2.0.11.min.js' %}" defer></script>
   <script src="{% static 'web/debug.js' %}" defer></script>
 </head>
 <body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
-  <nav>
-    <a href="{% url 'web:home' %}">Home</a>
-    <a href="{% url 'web:benchmark_runs' %}">Benchmarks</a>
-    <a href="{% url 'web:llm_calls' %}">LLM calls</a>
-  </nav>
+  {% with current=request.resolver_match.url_name %}
+  <header class="topbar">
+    <a class="brand" href="{% url 'web:home' %}">agents<span>study</span></a>
+    <nav>
+      <a href="{% url 'web:benchmark_runs' %}" {% if current == 'benchmark_runs' or current == 'benchmark_run' %}aria-current="page"{% endif %}>Benchmarks</a>
+      <a href="{% url 'web:llm_calls' %}" {% if current == 'llm_calls' %}aria-current="page"{% endif %}>LLM calls</a>
+    </nav>
+  </header>
+  {% endwith %}
   <main>{% block content %}{% endblock %}</main>
 </body>
 </html>

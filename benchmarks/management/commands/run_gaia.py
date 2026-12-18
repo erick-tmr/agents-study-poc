@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from django.core.management.base import BaseCommand, CommandError
 
 from benchmarks.models import BenchmarkRun, GaiaTask
-from benchmarks.reports import RunSummary, summarize
+from benchmarks.reports import summarize
 from benchmarks.runner import run_benchmark
 from llm.client import LlmClient, new_http_client
 from llm.config import ProviderNotConfiguredError, provider_config
@@ -87,14 +87,10 @@ class Command(BaseCommand):
             f"{'Model':<40} {'Accuracy':>14} {'Judged solvable':>16} {'Refused':>8} {'Failed':>7}"
         )
         for summary in summarize(runs):
-            accuracy = f"{summary.correct}/{summary.total} ({_percent(summary)})"
+            accuracy = f"{summary.correct}/{summary.total} ({summary.accuracy_percent}%)"
             self.stdout.write(
                 f"{summary.run.model_ref!s:<40} {accuracy:>14} "
                 f"{summary.judged_solvable:>16} {summary.refused:>8} {summary.failed:>7}"
             )
         ids = ",".join(str(run.pk) for run in runs)
         self.stdout.write(f"Inspect: http://localhost:8000/benchmarks/?runs={ids}")
-
-
-def _percent(summary: RunSummary) -> str:
-    return f"{summary.correct / summary.total:.0%}" if summary.total else "n/a"

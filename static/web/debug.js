@@ -1,11 +1,21 @@
-document.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-toggle-all]");
-  if (!button) {
+document.addEventListener("click", async (event) => {
+  const toggle = event.target.closest("[data-toggle-all]");
+  if (toggle) {
+    const scope = toggle.closest("[data-toggle-scope]") ?? document;
+    const open = toggle.dataset.toggleAll === "open";
+    for (const details of scope.querySelectorAll("details")) {
+      details.open = open;
+    }
     return;
   }
-  const scope = button.closest("[data-toggle-scope]") ?? document;
-  const open = button.dataset.toggleAll === "open";
-  for (const details of scope.querySelectorAll("details")) {
-    details.open = open;
+  const copy = event.target.closest("[data-copy]");
+  if (copy) {
+    const source = document.getElementById(copy.dataset.copy);
+    await navigator.clipboard.writeText(source.content.textContent);
+    const label = copy.textContent;
+    copy.textContent = "Copied";
+    setTimeout(() => {
+      copy.textContent = label;
+    }, 1200);
   }
 });

@@ -49,7 +49,7 @@ def test_runs_page_shows_accuracy(client: Client) -> None:
 
     assert response.status_code == HTTPStatus.OK
     assert b"anthropic:claude-haiku-5-5" in response.content
-    assert b"<td>1/1</td>" in response.content
+    assert b"1/1 \xc2\xb7 100%" in response.content
 
 
 def test_runs_page_filters_by_run_ids(client: Client, attempt: BenchmarkAttempt) -> None:

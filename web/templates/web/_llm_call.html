@@ -1,20 +1,37 @@
 {% load debug_json %}
-<div class="llm-call" data-toggle-scope>
-  <p class="call-meta">
-    Call #{{ call.pk }} · {{ call.provider }}:{{ call.model }} · attempt {{ call.attempt }}
-    · {% if call.status_code %}HTTP {{ call.status_code }}{% else %}no response{% endif %}
-    · {{ call.duration_ms }} ms
-    {% if call.input_tokens is not None %}· {{ call.input_tokens }} in / {{ call.output_tokens }} out tokens{% endif %}
-    · {{ call.created_at|date:"Y-m-d H:i:s" }}
+<section class="call" data-toggle-scope>
+  <header class="call-head">
+    <span class="chip chip-strong">Call #{{ call.pk }}</span>
+    <span class="chip">{{ call.provider }}:{{ call.model }}</span>
+    {% include "web/_status_badge.html" %}
+    {% if call.attempt > 1 %}<span class="badge badge-warn">attempt {{ call.attempt }}</span>{% endif %}
+    {% if call.input_tokens is not None %}<span class="chip">{{ call.input_tokens }} in · {{ call.output_tokens }} out tokens</span>{% endif %}
+    <span class="chip">{{ call.duration_ms }} ms</span>
+    <span class="chip chip-muted">{{ call.created_at|date:"Y-m-d H:i:s" }}</span>
+    <span class="spacer"></span>
     {% include "web/_toggle_all.html" %}
-  </p>
-  {% if call.error %}<p class="error">{{ call.error }}</p>{% endif %}
-  <details open>
-    <summary>Request sent</summary>
-    {{ call.request_body|json_tree }}
-  </details>
-  <details open>
-    <summary>Response received</summary>
-    {% if call.response_body %}{{ call.response_body|json_tree }}{% else %}<p class="muted">No response body.</p>{% endif %}
-  </details>
-</div>
+  </header>
+  {% if call.error %}<p class="error-box">{{ call.error }}</p>{% endif %}
+  <div class="call-bodies">
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Request sent</h3>
+        <button type="button" class="btn btn-small" data-copy="request-{{ call.pk }}">Copy raw</button>
+      </div>
+      {{ call.request_body|json_tree }}
+      <template id="request-{{ call.pk }}">{{ call.request_body }}</template>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Response received</h3>
+        {% if call.response_body %}<button type="button" class="btn btn-small" data-copy="response-{{ call.pk }}">Copy raw</button>{% endif %}
+      </div>
+      {% if call.response_body %}
+        {{ call.response_body|json_tree }}
+        <template id="response-{{ call.pk }}">{{ call.response_body }}</template>
+      {% else %}
+        <p class="empty">No response body.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>

@@ -44,3 +44,12 @@ def test_text_that_is_not_json_is_shown_raw() -> None:
     html = render_json("<html>502 Bad Gateway</html>")
 
     assert html == '<pre class="json-raw">&lt;html&gt;502 Bad Gateway&lt;/html&gt;</pre>'
+
+
+def test_long_opaque_strings_start_folded() -> None:
+    signature = "A" * 200
+    html = render_json(f'{{"signature": "{signature}", "text": "{"word " * 40}"}}')
+
+    assert '<details class="json-opaque">' in html
+    assert "200 chars" in html
+    assert html.count("json-opaque") == 1
