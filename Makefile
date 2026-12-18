@@ -1,7 +1,8 @@
 ENV_FILE ?= $(if $(wildcard .env),.env,.env.example)
 UV := uv run --env-file $(ENV_FILE)
+PY_FILES = git ls-files -z --cached --others --exclude-standard '*.py'
 
-.PHONY: setup hooks db server migrations migrate shell fmt check lint templates comments types imports rules migrations-check migrations-lint test secrets
+.PHONY: setup hooks db server migrations migrate shell fmt check lint templates comments upgrade-check types imports rules migrations-check migrations-lint test secrets
 
 setup: hooks
 	uv sync
@@ -28,11 +29,12 @@ shell:
 	$(UV) python manage.py shell
 
 fmt:
+	$(PY_FILES) | xargs -0 uv run django-upgrade --target-version auto --exit-zero-even-if-changed
 	uv run ruff format .
 	uv run ruff check --fix .
 	uv run djlint . --reformat --quiet || uv run djlint . --check
 
-check: lint templates comments types imports rules migrations-check migrations-lint test secrets
+check: lint templates comments upgrade-check types imports rules migrations-check migrations-lint test secrets
 
 lint:
 	uv run ruff format --check .
@@ -44,6 +46,9 @@ templates:
 
 comments:
 	@scripts/check-comments.sh
+
+upgrade-check:
+	$(PY_FILES) | xargs -0 uv run django-upgrade --target-version auto --check
 
 types:
 	$(UV) mypy .
