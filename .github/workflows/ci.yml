@@ -28,6 +28,7 @@ jobs:
           fetch-depth: 0
       - uses: jdx/mise-action@v3
       - run: uv sync --locked
+      - run: echo "::add-matcher::.github/uncomment-matcher.json"
       - run: make check
       - name: Warn when comment allowances change
         if: github.event_name == 'pull_request'

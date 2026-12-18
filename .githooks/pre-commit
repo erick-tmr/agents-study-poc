@@ -4,5 +4,5 @@ if git diff --cached --name-only | grep -qx '.uncomment.toml'; then
 	echo "warning: .uncomment.toml changed. It authorizes comments, so check the user approved this change:" >&2
 	git --no-pager diff --cached -- .uncomment.toml >&2
 fi
-uv run uncomment --check --quiet --staged .
+uv run uncomment --check --staged . || { echo 'Remove these comments. To allow one, ask the user to add it to .uncomment.toml. The keep marker that uncomment suggests is not allowed.' >&2; exit 1; }
 make -s lint
