@@ -1,35 +1,44 @@
-# Loads .env when present, otherwise the safe defaults in .env.example.
 ENV_FILE ?= $(if $(wildcard .env),.env,.env.example)
 UV := uv run --env-file $(ENV_FILE)
 
-.PHONY: setup db server migrate shell fmt check lint types imports rules migrations-check test secrets
+.PHONY: setup hooks db server migrate shell fmt check lint comments types imports rules migrations-check test secrets
 
-setup: ## Install dependencies and start Postgres
+setup: hooks
 	uv sync
 	docker compose up -d --wait postgres
 	$(UV) python manage.py migrate
 
-db: ## Start Postgres
+hooks:
+	git config core.hooksPath .githooks
+
+db:
 	docker compose up -d --wait postgres
 
-server: ## Run the dev server on :8000
+server:
 	$(UV) python manage.py runserver
 
 migrate:
 	$(UV) python manage.py migrate
 
-shell: ## Django shell (models are auto-imported)
+shell:
 	$(UV) python manage.py shell
 
-fmt: ## Format and auto-fix
+fmt:
 	uv run ruff format .
 	uv run ruff check --fix .
 
-check: lint types imports rules migrations-check test secrets ## Run every check
+check: lint comments types imports rules migrations-check test secrets
 
 lint:
 	uv run ruff format --check .
 	uv run ruff check .
+
+comments:
+	uv run uncomment --check --quiet .
+	@if git grep -n -I -F --untracked '~ke''ep' -- ':!*.md'; then \
+		echo "The ~ke""ep marker bypasses the comment ban. Ask for the comment to be allowed in .uncomment.toml."; \
+		exit 1; \
+	fi
 
 types:
 	$(UV) mypy .

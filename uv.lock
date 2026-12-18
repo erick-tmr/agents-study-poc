@@ -27,6 +27,7 @@ dev = [
     { name = "pytest" },
     { name = "pytest-django" },
     { name = "ruff" },
+    { name = "uncomment" },
 ]
 
 [package.metadata]
@@ -47,6 +48,7 @@ dev = [
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest-django", specifier = ">=4.14.0" },
     { name = "ruff", specifier = ">=0.17.7" },
+    { name = "uncomment", specifier = ">=3.12.1" },
 ]
 
 [[package]]
@@ -144,6 +146,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/25/1e/faf0f247f6f881b98fc4d6d07e14085cb89d13665084e6d6ac1dc2c03d0b/asttokens-3.0.2.tar.gz", hash = "sha256:3ecdbd8f2cc195f53ccada3a613538bb5f9ef6f6869129f13e03c30a677b8fe2", size = 63136, upload-time = "2026-07-12T03:31:49.084Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d4/2b/04b8a15f3a1c77bc79ddf5c73875327f34b4fa75982df2b76e45e402d364/asttokens-3.0.2-py3-none-any.whl", hash = "sha256:9da13157f5b28becde0bd374fc677dcd3c290614264eff096f167c469cd9f933", size = 28702, upload-time = "2026-07-12T03:31:47.542Z" },
+]
+
+[[package]]
+name = "certifi"
+version = "2026.11.20"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/51/33/4cd27639502f010084bcef7a2036391dd637439901341ce1a530f36f6e51/certifi-2026.11.20.tar.gz", hash = "sha256:af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e", size = 128901, upload-time = "2026-11-20T23:37:49.522Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl", hash = "sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f", size = 127913, upload-time = "2026-11-20T23:37:48.117Z" },
 ]
 
 [[package]]
@@ -856,6 +867,22 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/7a/29/6a1391d31cd00ff9e927215a224a880e1e84e826b64ba80a499e51c074d8/tzdata-2026.6.tar.gz", hash = "sha256:85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d", size = 201017, upload-time = "2026-10-28T09:57:09.137Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl", hash = "sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec", size = 348210, upload-time = "2026-10-28T09:57:07.276Z" },
+]
+
+[[package]]
+name = "uncomment"
+version = "3.12.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "certifi" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/45/6e/6c9c0c7e4a16aa79f1a9aad952b4c6246ea5aedc2135f634bef155ce73a8/uncomment-3.12.1-py3-none-any.whl", hash = "sha256:8a5c40927d400ab3e84841d7fe12df68d28c206b1ecb7f53663aaa1d38ffdfe7", size = 6505, upload-time = "2026-11-16T15:17:25.377Z" },
+    { url = "https://files.pythonhosted.org/packages/b3/14/3b3c985f40d4ecd9d8695341a2cb7022fc01f6d92bace498bbf85cf27906/uncomment-3.12.1-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:7d71d303d25a6fc6d0373eeca0de3a389c5822c4f9ef586fc0cf867f7009ffac", size = 10393171, upload-time = "2026-11-16T15:17:27.393Z" },
+    { url = "https://files.pythonhosted.org/packages/78/49/53015398039172f3f291d16eaaa2928692fc048380acabd48c1a943f1cad/uncomment-3.12.1-py3-none-macosx_11_0_arm64.whl", hash = "sha256:53eb670f12ac75b8672348a88275ad9938547539dbe2cda4d353c306e043bb20", size = 10737121, upload-time = "2026-11-16T15:17:30.445Z" },
+    { url = "https://files.pythonhosted.org/packages/d3/75/fe76473ef2ff0a7fb34956eff8123cb578b5bd377db47c93719cfdf12182/uncomment-3.12.1-py3-none-manylinux_2_28_aarch64.whl", hash = "sha256:e585783dc1cb261959115cbd73d64b801ca6cc99114c5cc08680e448f736003e", size = 10354534, upload-time = "2026-11-16T15:17:32.861Z" },
+    { url = "https://files.pythonhosted.org/packages/5e/d3/54fa7b0223474ea038a5de6024e8a7ce818dc22146cc305aed61b731dc49/uncomment-3.12.1-py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:b1074cffe27d72f5e3c29e76eb9d86f645c8e6b427e1114335482f46a958ad86", size = 10615848, upload-time = "2026-11-16T15:17:35.484Z" },
+    { url = "https://files.pythonhosted.org/packages/e6/3d/87102425ec8b268c568920e099ed15f776df3a77476b0c76c612ddad5c42/uncomment-3.12.1-py3-none-win_amd64.whl", hash = "sha256:b9b9063642856c1e186e0fe95b1767f8581e554bdce74687d517c581c653d770", size = 10395128, upload-time = "2026-11-16T15:17:38.079Z" },
 ]
 
 [[package]]
