@@ -34,11 +34,7 @@ lint:
 	uv run ruff check .
 
 comments:
-	uv run uncomment --check --quiet .
-	@if git grep -n -I -F --untracked '~ke''ep' -- ':!*.md'; then \
-		echo "The ~ke""ep marker bypasses the comment ban. Ask for the comment to be allowed in .uncomment.toml."; \
-		exit 1; \
-	fi
+	@scripts/check-comments.sh
 
 types:
 	$(UV) mypy .
