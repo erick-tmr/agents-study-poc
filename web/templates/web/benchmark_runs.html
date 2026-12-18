@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Benchmarks{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">GAIA · no tools</p>
+    <h1>Benchmark runs</h1>
+    <p class="lede">Each run asks one model every question with no tools. "Judged solvable" counts the questions the model chose to answer.</p>
+  </div>
+</div>
+<div class="card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Run</th><th>Model</th><th class="col-bar">Accuracy</th><th class="num">Judged solvable</th>
+        <th class="num">Unsolvable</th><th class="num">Refused</th><th class="num">Failed</th>
+        <th class="num">Tokens in / out</th><th>Started</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for summary in summaries %}
+      <tr>
+        <td><a class="link-strong" href="{% url 'web:benchmark_run' summary.run.pk %}">#{{ summary.run.pk }}</a></td>
+        <td><code>{{ summary.run.model_ref }}</code></td>
+        <td class="col-bar">
+          <div class="bar"><span style="width: {{ summary.accuracy_percent }}%"></span></div>
+          <span class="bar-label">{{ summary.correct }}/{{ summary.total }} · {{ summary.accuracy_percent }}%</span>
+        </td>
+        <td class="num">{{ summary.judged_solvable }}/{{ summary.total }}</td>
+        <td class="num">{{ summary.unsolvable }}</td>
+        <td class="num">{{ summary.refused }}</td>
+        <td class="num">{{ summary.failed }}</td>
+        <td class="num">{{ summary.input_tokens }} / {{ summary.output_tokens }}</td>
+        <td class="muted">{{ summary.run.created_at|date:"Y-m-d H:i" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="9" class="empty">No runs yet. Load the questions with <code>make gaia-load</code>, then run <code>make gaia-run</code>.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

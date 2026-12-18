@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Run #{{ summary.run.pk }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow"><a href="{% url 'web:benchmark_runs' %}">Benchmarks</a> / Run #{{ summary.run.pk }}</p>
+    <h1><code>{{ summary.run.model_ref }}</code></h1>
+    <p class="lede">Started {{ summary.run.created_at|date:"Y-m-d H:i:s" }}</p>
+  </div>
+  {% include "web/_toggle_all.html" %}
+</div>
+
+<div class="stats">
+  <div class="stat stat-accent"><span class="stat-label">Accuracy</span><span class="stat-value">{{ summary.accuracy_percent }}%</span><span class="stat-sub">{{ summary.correct }} of {{ summary.total }} correct</span></div>
+  <div class="stat"><span class="stat-label">Judged solvable</span><span class="stat-value">{{ summary.judged_solvable }}</span><span class="stat-sub">{{ summary.judged_solvable_percent }}% attempted</span></div>
+  <div class="stat"><span class="stat-label">Unsolvable</span><span class="stat-value">{{ summary.unsolvable }}</span><span class="stat-sub">said it needs tools</span></div>
+  <div class="stat"><span class="stat-label">Refused · failed</span><span class="stat-value">{{ summary.refused }} · {{ summary.failed }}</span><span class="stat-sub">no usable answer</span></div>
+  <div class="stat"><span class="stat-label">Tokens</span><span class="stat-value">{{ summary.output_tokens }}</span><span class="stat-sub">out · {{ summary.input_tokens }} in</span></div>
+  <div class="stat"><span class="stat-label">Model time</span><span class="stat-value">{{ summary.duration_ms }}</span><span class="stat-sub">ms, summed over calls</span></div>
+</div>
+
+<details class="card prompt-card">
+  <summary>System prompt</summary>
+  <pre class="prose-pre">{{ summary.run.system_prompt }}</pre>
+</details>
+
+<div class="card list">
+  <div class="list-head attempt-grid">
+    <span>Outcome</span><span>Question</span><span>Predicted</span><span>Expected</span><span class="num">Tokens out</span><span class="num">Time</span>
+  </div>
+  {% for attempt in attempts %}
+  <details class="list-row" data-toggle-scope>
+    <summary class="attempt-grid">
+      {% if attempt.is_correct %}<span class="badge badge-good">correct</span>
+      {% elif attempt.outcome == 'answered' %}<span class="badge badge-bad">wrong</span>
+      {% elif attempt.outcome == 'unsolvable' %}<span class="badge badge-neutral">unsolvable</span>
+      {% else %}<span class="badge badge-warn">{{ attempt.outcome }}</span>{% endif %}
+      <span class="question">{{ attempt.task.question|truncatechars:150 }}{% if attempt.task.file_name %} <span class="chip chip-muted">needs file</span>{% endif %}</span>
+      <code class="answer">{{ attempt.prediction|default:"—" }}</code>
+      <code class="answer">{{ attempt.task.final_answer }}</code>
+      <span class="num">{{ attempt.llm_call.output_tokens|default:"—" }}</span>
+      <span class="num">{{ attempt.llm_call.duration_ms }} ms</span>
+    </summary>
+    <div class="row-body">
+      <dl class="facts">
+        <dt>Question</dt><dd class="prose-pre">{{ attempt.task.question }}</dd>
+        {% if attempt.reason %}<dt>Model's reason</dt><dd>{{ attempt.reason }}</dd>{% endif %}
+        {% if attempt.task.file_name %}<dt>Attachment</dt><dd>{{ attempt.task.file_name }}: the model never sees it.</dd>{% endif %}
+        <dt>GAIA task</dt><dd><code>{{ attempt.task.task_id }}</code></dd>
+      </dl>
+      {% include "web/_llm_call.html" with call=attempt.llm_call %}
+    </div>
+  </details>
+  {% endfor %}
+</div>
+{% endblock %}

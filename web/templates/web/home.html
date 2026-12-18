@@ -1,5 +1,20 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Agents study</h1>
-<p>Nothing here yet.</p>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Study project</p>
+    <h1>Agents study</h1>
+    <p class="lede">We build a small agent platform to see how AI-backed software works and where it breaks.</p>
+  </div>
+</div>
+<div class="tiles">
+  <a class="card tile" href="{% url 'web:benchmark_runs' %}">
+    <h2>GAIA benchmark runs</h2>
+    <p>Chapter 2's baseline: what models answer with no tools.</p>
+  </a>
+  <a class="card tile" href="{% url 'web:llm_calls' %}">
+    <h2>LLM calls</h2>
+    <p>Every request and response, exactly as sent and received.</p>
+  </a>
+</div>
 {% endblock %}

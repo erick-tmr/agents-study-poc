@@ -1,0 +1,1 @@
+{% if call.error %}<span class="badge badge-bad" title="{{ call.error }}">{% if call.status_code %}HTTP {{ call.status_code }}{% else %}no response{% endif %}</span>{% else %}<span class="badge badge-good">HTTP {{ call.status_code }}</span>{% endif %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}LLM calls{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Raw traffic</p>
+    <h1>LLM calls</h1>
+    <p class="lede">The {{ calls|length }} most recent HTTP attempts, newest first, with the exact bodies sent and received.</p>
+  </div>
+  {% include "web/_toggle_all.html" %}
+</div>
+<div class="card list">
+  <div class="list-head call-grid">
+    <span>Call</span><span>Model</span><span>Status</span><span class="num">Tokens in / out</span><span class="num">Time</span><span>When</span>
+  </div>
+  {% for call in calls %}
+  <details class="list-row" data-toggle-scope>
+    <summary class="call-grid">
+      <span class="link-strong">#{{ call.pk }}</span>
+      <code>{{ call.provider }}:{{ call.model }}</code>
+      <span>{% include "web/_status_badge.html" %}{% if call.attempt > 1 %} <span class="badge badge-warn">attempt {{ call.attempt }}</span>{% endif %}</span>
+      <span class="num">{% if call.input_tokens is not None %}{{ call.input_tokens }} / {{ call.output_tokens }}{% else %}—{% endif %}</span>
+      <span class="num">{{ call.duration_ms }} ms</span>
+      <span class="muted">{{ call.created_at|date:"Y-m-d H:i:s" }}</span>
+    </summary>
+    <div class="row-body">{% include "web/_llm_call.html" %}</div>
+  </details>
+  {% empty %}
+  <p class="empty">No calls recorded yet. Run <code>make gaia-run</code>.</p>
+  {% endfor %}
+</div>
+{% endblock %}

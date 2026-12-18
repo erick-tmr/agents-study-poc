@@ -21,6 +21,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "llm",
+    "benchmarks",
     "web",
 ]
 
@@ -86,3 +88,12 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+LLM_PROVIDERS = {
+    "anthropic": {
+        "base_url": os.environ.get("ANTHROPIC_BASE_URL", "https://api.anthropic.com"),
+        "api_key": os.environ.get("ANTHROPIC_API_KEY", ""),
+    },
+}
+
+HF_TOKEN = os.environ.get("HF_TOKEN", "")
