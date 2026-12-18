@@ -9,7 +9,6 @@ rule:
     - pattern: os.getenv($$$)
 ignores:
   - config/settings.py
-  # Entry points that tell Django where settings live.
   - manage.py
   - config/asgi.py
   - config/wsgi.py

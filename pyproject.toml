@@ -19,6 +19,7 @@ dev = [
     "pytest>=9.2.0",
     "pytest-django>=4.14.0",
     "ruff>=0.17.7",
+    "uncomment>=3.12.1",
 ]
 
 [tool.ruff]
@@ -29,7 +30,7 @@ extend-exclude = ["*/migrations/*"]
 [tool.ruff.lint]
 select = ["ALL"]
 ignore = [
-    "D",      # docstrings: not required for now
+    "D",      # docstrings: banned by uncomment, so ruff must not require them
     "CPY",    # copyright headers
     "COM812", # conflicts with the formatter
     "TC",     # TYPE_CHECKING import blocks: noise with no runtime benefit here
