@@ -18,3 +18,7 @@ preserve_patterns = [
     "# TYPE_CHECKING import blocks: noise with no runtime benefit here",
     "# pytest uses assert",
 ]
+
+# Test only: an authorized comment, to see the warning. Not meant to be merged.
+[patterns."web/views.py"]
+preserve_patterns = ["# demo: this comment is authorized"]
