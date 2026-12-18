@@ -35,7 +35,8 @@ MIDDLEWARE = [
 ]
 
 if DEBUG:
-    INSTALLED_APPS += ["django_migration_linter"]
+    INSTALLED_APPS += ["django_migration_linter", "zeal"]
+    MIDDLEWARE.append("zeal.middleware.zeal_middleware")
 
 if DEBUG and os.environ.get("DJANGO_DEBUG_TOOLBAR", "true").lower() == "true":
     INSTALLED_APPS += ["debug_toolbar"]

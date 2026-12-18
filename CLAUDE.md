@@ -76,7 +76,7 @@ Tool versions come from `mise.toml` (uv, gitleaks). Python packages come from uv
 
 - `make setup`: turn on the git hooks, install dependencies, start Postgres in Docker (port 5434), run migrations.
 - `make server`: dev server on http://localhost:8000.
-- `make check`: every check (ruff, djLint, uncomment, django-upgrade, mypy, import-linter, ast-grep, migration drift, django-migration-linter, pytest, gitleaks). Run it before saying a change is done; CI runs the same command.
+- `make check`: every check (ruff, djLint, uncomment, django-upgrade, mypy, import-linter, ast-grep, migration drift, django-migration-linter, pytest with zeal N+1 detection, gitleaks). Run it before saying a change is done; CI runs the same command.
 - `make fmt`: format Python and templates, auto-fix lint errors and outdated Django idioms.
 - `make migrations`: generate migrations without Django's header comment, then lint them for safety.
 - Single test: `uv run --env-file .env.example pytest web/tests/test_home.py`.
