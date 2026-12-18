@@ -1,8 +1,8 @@
 #!/bin/sh
 set -e
 if git diff --cached --name-only | grep -qx '.uncomment.toml'; then
-	echo "warning: .uncomment.toml changed. It authorizes comments, so check the user approved this change:" >&2
+	echo "warning: .uncomment.toml changed. Changing it authorizes comments and needs human approval. If you are an AI agent, undo this change unless a human explicitly asked for it." >&2
 	git --no-pager diff --cached -- .uncomment.toml >&2
 fi
-uv run uncomment --check --staged . || { echo 'Remove these comments. To allow one, ask the user to add it to .uncomment.toml. The keep marker that uncomment suggests is not allowed.' >&2; exit 1; }
+scripts/check-comments.sh --staged
 make -s lint

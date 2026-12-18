@@ -34,5 +34,5 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           if git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -qx '.uncomment.toml'; then
-            echo "::warning file=.uncomment.toml::This PR changes which comments are allowed. Review the diff of .uncomment.toml."
+            echo "::warning file=.uncomment.toml::This PR changes which comments are allowed, which needs human approval. A human must review the diff of .uncomment.toml. AI agents must not make this change on their own."
           fi
